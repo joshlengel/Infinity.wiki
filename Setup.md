@@ -11,4 +11,9 @@ To setup Infinity, following steps will be required:
 4. Copy Infinity.dll (Make sure you choose the right configuration, architecture and platform) into the folder containing your application's exe file (Or specify the dll's location in PATH).
 5. Copy the example code, compile, link and run! :)
 
+**Note**: You will have to define multiple macros depending on what platform you are using.
+Windows:
+  - When compiling Infinity: INFINITY_BUILD_DLL, INFINITY_WINDOWS
+  - When compiling client code: INFINITY_WINDOWS
+
 To learn about how Infinity works as a game engine, visit the Design page

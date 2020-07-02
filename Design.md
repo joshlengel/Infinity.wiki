@@ -7,13 +7,17 @@ To include the entry point, simply define INFINITY_ENTRY_POINT before include In
 
 ***
 
+At the heart of the Infinity game engine lies a state machine which allows the easy encapsulation, and execution of sequential code. To use the engine, the client must override the Infinity::State class and implement the four functions described below. To start the chain of states however, the client must implement Infinity::SetClientStartState, where Infinity::SetStartState</*name of start state*/>() should be executed.
+
+***
+
 Currently the user has no control over the window. This is likely due to change. The client has control over the context (Not the creation or destruction) and any models and shaders that are created. All transactions are performed using an event system, so client code is more encapsulated.
 
 There are four types of user-events:
 Infinity::StateEnteredEvent -> Sent once when the state is entered, after the last state terminated
 Infinity::StateUpdatedEvent -> Sent in a loop (speed varies depending on if vsync is enabled), only contains time delta
 Infinity::StateRenderedEvent -> Rendering should be done here
-Infinity::StateExitedEvent -> Sent once after the window was successfully closed, or when the state requests termination
+Infinity::StateExitedEvent -> Sent once after the window was successfully closed, or when the state requests termination. Here the state can specify which state should be transitioned to
 
 There exist many other useful events as well, described in the Events section.
 

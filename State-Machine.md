@@ -47,6 +47,7 @@ public:
 
     void OnStateUpdated(Infinity::StateUpdatedEvent &event) override { /* perform updating */ }
     void OnStateRendered(Infinity::StateRenderedEvent &event) override { /* perform rendering */ }
+
     void OnStateExited(Infinity::StateExitedEvent &event) override
     {
         // Pass m_model to next state
@@ -73,9 +74,20 @@ public:
 
     void OnStateUpdated(Infinity::StateUpdatedEvent &event) override { /* perform updating */ }
     void OnStateRendered(Infinity::StateRenderedEvent &event) override { /* perform rendering */ }
+
     void OnStateExited(Infinity::StateExitedEvent &event) override
     {
         // Don't set next state to terminate
     }
 }
+
+// Tell Infinity which state to start with
+void Infinity::SetClientStartState()
+{
+    Infinity::SetStartState<StartState>(); // Don't try to initialize StartState yourself
+}
 ```
+
+***
+
+Infinity::State subclasses must have default constructors! If this is not the case, Infinity::SetStartState will fail.

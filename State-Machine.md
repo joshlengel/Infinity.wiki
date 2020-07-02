@@ -2,10 +2,12 @@
 
 As described in the Design page, the state machine is the heart of the game engine. Every piece of client code must be executed in a state. The structure of the state machine will be presented below:
 
-_______________                          ______________     _____________<br>
-|             |                          |            |     |           |<br>
-| Start state |  ---- RequestExit() ---> | Next state | ... | End state |<br>
+<PRE>
+_______________                          ______________     _____________
+|             |                          |            |     |           |
+| Start state |  ---- RequestExit() ---> | Next state | ... | End state |
 |_____________|                          |____________|     |___________|
+</PRE>
 
 ### OnStateEntered:
 

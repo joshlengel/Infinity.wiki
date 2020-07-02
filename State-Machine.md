@@ -57,7 +57,7 @@ public:
         // Tell the state machine to transition to EndState
         event.SetNextState<EndState>();
     }
-}
+};
 
 class EndState : Infinity::State
 {
@@ -79,7 +79,7 @@ public:
     {
         // Don't set next state to terminate
     }
-}
+};
 
 // Tell Infinity which state to start with
 void Infinity::SetClientStartState()
@@ -91,3 +91,17 @@ void Infinity::SetClientStartState()
 ***
 
 Infinity::State subclasses must have default constructors! If this is not the case, Infinity::SetStartState will fail.
+
+***
+
+The code above does not separate the class definitions into .h and .cpp files. To simplify the declarations of these four functions, Infinity defines a macro to declare them for you:
+
+```C++
+// StartState.h
+
+class StartState : Infinity::State
+{
+public:
+    DECLARE_STATE_EVENT_FUNCTIONS() // Declares OnStateEntered, OnStateUpdated, OnStateRendered and OnStateExited
+};
+```

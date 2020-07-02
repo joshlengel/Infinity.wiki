@@ -34,9 +34,17 @@ Given the above structure the following is an example of some client code using 
 class StartState : Infinity::State
 {
 private:
+    Infinity::Map<Infinity::String, Infinity::AnyResource> &m_resources;
+
+    Infinity::Resource<Infinity::Model> m_model;
 
 public:
-    void OnStateEntered(Infinity::StateEnteredEvent &event) override;
+    void OnStateEntered(Infinity::StateEnteredEvent &event)
+    {
+        m_model = Infinity::Model::CreateModel(1);
+
+        // Initialize model
+    }
     void OnStateUpdated(Infinity::StateUpdatedEvent &event) override;
     void OnStateRendered(Infinity::StateRenderedEvent &event) override;
     void OnStateExited(Infinity::StateExitedEvent &event) override;

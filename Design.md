@@ -7,7 +7,7 @@ To include the entry point, simply define INFINITY_ENTRY_POINT before include In
 
 ***
 
-At the heart of the Infinity game engine lies a state machine which allows the easy encapsulation, and execution of sequential code. To use the engine, the client must override the Infinity::State class and implement the four functions described below. To start the chain of states however, the client must implement Infinity::SetClientStartState, where Infinity::SetStartState</*name of start state*/>() should be executed.
+At the heart of the Infinity game engine lies a state machine which allows the easy encapsulation and execution of sequential code. To use the engine, the client must override the Infinity::State class and implement the four functions described below. To start the chain of states however, the client must implement Infinity::SetClientStartState, where Infinity::SetStartState</*name of start state*/>() should be executed.
 
 ***
 

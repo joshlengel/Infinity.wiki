@@ -30,12 +30,11 @@ Caused by the main window closing or a call to RequestExit() in the previously m
 Given the above structure the following is an example of some client code using the state system:
 
 ```C++
+class EndState;
 
 class StartState : Infinity::State
 {
 private:
-    Infinity::Map<Infinity::String, Infinity::AnyResource> &m_resources;
-
     Infinity::Resource<Infinity::Model> m_model;
 
 public:
@@ -45,9 +44,38 @@ public:
 
         // Initialize model
     }
-    void OnStateUpdated(Infinity::StateUpdatedEvent &event) override;
-    void OnStateRendered(Infinity::StateRenderedEvent &event) override;
-    void OnStateExited(Infinity::StateExitedEvent &event) override;
+
+    void OnStateUpdated(Infinity::StateUpdatedEvent &event) override { /* perform updating */ }
+    void OnStateRendered(Infinity::StateRenderedEvent &event) override { /* perform rendering */ }
+    void OnStateExited(Infinity::StateExitedEvent &event) override
+    {
+        // Pass m_model to next state
+        auto &resources = event.GetResources();
+        resources["model"] = m_model;
+
+        // Tell the state machine to transition to EndState
+        event.SetNextState<EndState>();
+    }
 }
 
+class EndState : Infinity::State
+{
+private:
+    Infinity::Resource<Infinity::Model> m_model;
+
+public:
+    void OnStateEntered(Infinity::StateEnteredEvent &event)
+    {
+        // Retrieve m_model from last state
+        auto &resources = event.GetResources();
+        m_model = resources["model"].Get<Infinity::Model>();
+    }
+
+    void OnStateUpdated(Infinity::StateUpdatedEvent &event) override { /* perform updating */ }
+    void OnStateRendered(Infinity::StateRenderedEvent &event) override { /* perform rendering */ }
+    void OnStateExited(Infinity::StateExitedEvent &event) override
+    {
+        // Don't set next state to terminate
+    }
+}
 ```

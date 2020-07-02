@@ -32,7 +32,7 @@ Given the above structure the following is an example of some client code using 
 ```C++
 class EndState;
 
-class StartState : Infinity::State
+class StartState : public Infinity::State
 {
 private:
     Infinity::Resource<Infinity::Model> m_model;
@@ -59,7 +59,7 @@ public:
     }
 };
 
-class EndState : Infinity::State
+class EndState : public Infinity::State
 {
 private:
     Infinity::Resource<Infinity::Model> m_model;
@@ -99,7 +99,7 @@ The code above does not separate the class definitions into .h and .cpp files. T
 ```C++
 // StartState.h
 
-class StartState : Infinity::State
+class StartState : public Infinity::State
 {
 public:
     DECLARE_STATE_EVENT_FUNCTIONS() // Declares OnStateEntered, OnStateUpdated, OnStateRendered and OnStateExited
